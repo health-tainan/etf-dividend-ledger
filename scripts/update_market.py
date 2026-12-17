@@ -136,7 +136,7 @@ def fetch_tpex_div():
             ends=page.locator("#End_Year option").evaluate_all("(a)=>a.map(x=>x.value)")
             if f"{y}1231" in ends: page.locator("#End_Year").select_option(f"{y}1231")
             page.locator("#divForm button[type=submit]").click()
-            page.wait_for_function("Array.from(document.querySelectorAll('#divTable tbody tr')).some(r=>r.cells.length>=6 && /^00[0-9A-Z]{2,5}$/.test(r.cells[0].innerText.trim()))",timeout=60000)
+            page.locator("#divTable tbody tr td:first-child").filter(has_text=re.compile(r"^\s*00[0-9A-Z]{2,5}\s*$")).first.wait_for(state="visible",timeout=60000)
             data=page.locator("#divTable tbody tr").evaluate_all("(rows)=>rows.map(r=>Array.from(r.cells,c=>c.innerText.trim()))")
             return parse_tpex_table(data)
         finally:
