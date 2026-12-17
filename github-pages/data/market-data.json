@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "updatedAt": null,
+  "prices": {},
+  "dividends": [],
+  "sources": {
+    "twse_prices": {
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "status": "not_run",
+      "lastSuccess": null,
+      "count": 0
+    },
+    "tpex_prices": {
+      "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+      "status": "not_run",
+      "lastSuccess": null,
+      "count": 0
+    },
+    "twse_dividends": {
+      "url": "https://www.twse.com.tw/rwd/zh/ETF/etfDiv",
+      "status": "not_run",
+      "lastSuccess": null,
+      "count": 0
+    },
+    "tpex_dividends": {
+      "url": "https://info.tpex.org.tw/ETF/zh/dividend-list.html",
+      "status": "not_run",
+      "lastSuccess": null,
+      "count": 0
+    }
+  }
+}
