@@ -184,15 +184,24 @@ h2{color:#4d3b24;letter-spacing:.08px}
 .lookup-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .lookup-tools .btn{min-height:40px}
 @media(max-width:700px){.lookup-code-row{flex-wrap:wrap}.lookup-code-row .field{flex:1 1 100%}.lookup-tools{width:100%}.lookup-tools .btn{flex:1}.lookup-history{padding:10px}.lookup-history .table th,.lookup-history .table td{padding:8px;font-size:12px}.lookup-manual{padding:10px}}
+/* Privacy shield: no account-specific values are visually exposed while locked. */
+#privacy-shield{display:none}
+body.privacy-on .page,body.privacy-on .market-banner,body.privacy-on #top-export,body.privacy-on #top-add,body.privacy-on #toast,body.privacy-on #cloud-identity{display:none!important}
+body.privacy-on #privacy-shield{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:14px;min-height:340px;padding:34px 20px;background:linear-gradient(135deg,#fff8de,#fffdfa);border:1px solid #e9d9a4;border-radius:24px;box-shadow:var(--shadow)}
+#privacy-shield .privacy-emblem{width:104px;height:104px;border-radius:30px;background-position:center;background-size:contain;background-repeat:no-repeat;flex:none}
+#privacy-shield p{max-width:360px;color:var(--muted);line-height:1.7}#privacy-toggle{white-space:nowrap;min-width:115px;font-weight:750}
+#privacy-toggle[aria-pressed="true"]{background:#f0e6c3;color:#56431e;border-color:#dec77f}
+@media(max-width:700px){body.privacy-on #privacy-shield{min-height:280px;padding:24px 16px}#privacy-shield .privacy-emblem{width:90px;height:90px}}
 </style>
-</head><body>
+</head><body class="privacy-on">
 <div class="cloud-gate" id="cloud-gate"><div class="gate-card"><div class="mascot gate-mascot" role="img" aria-label="戴著奶油黃領巾、拿著金幣的 Q 版薩摩耶犬"></div><h1>ETF 股息帳本</h1><p id="gate-message" role="status">正在載入系統…</p><div class="gate-actions"><button id="gate-login" class="btn primary" disabled>使用 Google 帳號登入</button><button id="gate-retry" class="btn hide">重新讀取</button><button id="gate-signout" class="btn hide">登出</button></div><p class="small">投資紀錄僅供管理；不連接券商、不會下單。</p></div></div>
 <div class="shell cloud-locked" inert>
 <aside class="sidebar"><div class="brand"><div class="mark mascot" aria-hidden="true"></div><div><strong>股息帳本</strong><small>ETF 收息與再投入</small></div></div><nav class="nav" aria-label="主要功能"><button data-page="dashboard" class="active"><span class="ni">◈</span>資產總覽</button><button data-page="holdings"><span class="ni">▤</span>ETF 持股</button><button data-page="income"><span class="ni">▦</span>配息日曆</button><button data-page="invest"><span class="ni">↗</span>再投入</button><button data-page="market"><span class="ni">↻</span>行情與公告</button><button data-page="records"><span class="ni">≡</span>交易與備份</button></nav><div class="asidebottom"><span class="dot"></span><span id="storage-status">本機資料儲存</span><div style="margin-top:7px">不連接券商／不自動下單</div></div></aside>
-<main class="main"><header class="head"><div><h1 id="page-title">資產總覽</h1><p id="page-sub">掌握你的每月現金流與存股進度</p></div><div class="header-actions"><button class="btn" id="top-export">匯出備份</button><button class="btn primary" id="top-add">＋ 新增 ETF</button></div></header>
+<main class="main"><header class="head"><div><h1 id="page-title">資產總覽</h1><p id="page-sub">掌握你的每月現金流與存股進度</p></div><div class="header-actions"><button class="btn" id="privacy-toggle" aria-pressed="true" type="button">顯示帳本</button><button class="btn" id="top-export">匯出備份</button><button class="btn primary" id="top-add">＋ 新增 ETF</button></div></header>
 <div id="cloud-bar" class="cloud-bar hide"><div><strong id="cloud-identity">帳本</strong><span id="cloud-status" role="status" aria-live="polite">準備中</span></div><div id="cloud-controls"><button class="btn tiny" id="sync-now">立即同步</button><button class="btn tiny" id="load-cloud">載入雲端</button><button class="btn tiny" id="cloud-signout">登出</button></div></div>
 <div id="storage-alert" class="notice hide">目前瀏覽器不允許本機儲存。資料仍可操作，請在離開前匯出備份。</div>
 <div class="market-banner"><div><strong>公開行情與配息</strong><div class="small" id="market-mini">尚未取得行情</div></div><button class="btn tiny" data-go="market">查看資料</button></div>
+<div id="privacy-shield" role="region" aria-label="隱私模式已開啟"><div class="mascot privacy-emblem" aria-hidden="true"></div><h2>隱私模式已開啟</h2><p>持股、成本、資產、股息、交易與個人帳號資訊已隱藏。同步仍在背景進行。</p><button id="privacy-reveal" class="btn primary" type="button">顯示私人帳本</button><small>此功能只保護畫面；使用完畢請登出。</small></div>
 <section class="page active" id="dashboard">
 <div class="cards" id="kpis"></div>
 <div class="grid2"><div class="card"><div class="section-head"><div><h2>每月配息現金流</h2><small>2027 年預估入帳與實際入帳</small></div><span class="pill gray">NT$</span></div><div id="chart" class="chart"></div><div class="legend"><span><i class="legend-dot" style="background:#e4b75c"></i>預估</span><span><i class="legend-dot" style="background:#5a8067"></i>已登錄實際</span><span><i class="legend-dot" style="background:#a07145"></i>月領目標</span></div></div><div class="card"><div class="section-head"><div><h2>資產配置</h2><small>以目前股數及參考價計算</small></div></div><div id="allocation" class="alloc-wrap"></div><div class="goal"><div class="pair"><h3>股息目標進度</h3><strong id="goal-pct" class="green">0%</strong></div><div class="progress"><span id="goal-bar"></span></div><div class="pair small"><span id="goal-income">--</span><span id="goal-target">--</span></div><div class="inline" style="margin-top:16px"><div class="field"><label for="goal-input">月領目標（元）</label><input type="number" id="goal-input" min="0" step="100"></div><button class="btn primary" id="save-goal">更新</button></div></div></div></div>
@@ -248,6 +257,18 @@ function showGate(on,msg=''){
  if(msg)$('gate-message').textContent=msg;
 }
 function closeModals(){for(const el of document.querySelectorAll('dialog[open]'))el.close()}
+let privacyOn=true;
+function setPrivacy(on){
+ privacyOn=!!on;
+ if(privacyOn){closeModals();$('toast').classList.remove('show');$('toast').textContent='';}
+ document.body.classList.toggle('privacy-on',privacyOn);
+ const toggle=$('privacy-toggle');toggle.setAttribute('aria-pressed',String(privacyOn));toggle.textContent=privacyOn?'顯示帳本':'隱藏帳本';
+ document.querySelector('.nav').inert=privacyOn;
+ document.querySelectorAll('.page').forEach(p=>p.inert=privacyOn);
+}
+$('privacy-toggle').addEventListener('click',()=>setPrivacy(!privacyOn));
+$('privacy-reveal').addEventListener('click',()=>{setPrivacy(false);$('privacy-toggle').focus()});
+setPrivacy(true);
 function buttons(){
  $('sync-now').disabled=!cloud.ready||cloud.busy||cloud.conflict;
  $('load-cloud').disabled=!cloud.ready||cloud.busy;
@@ -334,10 +355,10 @@ async function flushCloud(){
 async function loadSession(user){
  const token=++cloud.generation;cloud.unsubscribe?.();cloud.unsubscribe=null;clearTimeout(cloud.timer);
  cloud.user=user;cloud.draftWritten=null;cloud.ready=false;cloud.busy=false;cloud.conflict=false;cloud.pending=null;cloud.buffered=null;cloud.last=null;cloud.revision=0;
- closeModals();state=init();renderAll();$('cloud-bar').classList.add('hide');
+ setPrivacy(true);state=init();renderAll();$('cloud-bar').classList.add('hide');
  $('gate-login').classList.toggle('hide',!!user);$('gate-retry').classList.toggle('hide',!user);
  $('gate-signout').classList.toggle('hide',!user);$('gate-login').disabled=false;
- if(!user){showGate(true,'登入後即可在手機、電腦同步你的私人帳本。');return}
+ if(!user){showGate(true,'僅限已授權的 Google 帳號使用。關閉分頁後，請重新登入以保護私人帳本。');return}
  showGate(true,'正在讀取雲端帳本…');$('gate-retry').disabled=true;
  try{
   const ref=cloud.api.doc(cloud.db,'etfLedgers',user.uid);
@@ -365,7 +386,8 @@ async function loadSession(user){
   },e=>{if(token===cloud.generation)mark('雲端監聽中斷，請重新整理','warn')});
  }catch(e){
   if(token!==cloud.generation)return;cloud.ready=false;console.warn('讀取帳本未完成',e.code||e.message);
-  showGate(true,'無法讀取雲端帳本。請確認網路、Firestore 已建立、規則已發布。');$('gate-retry').disabled=false;
+  const denied=String(e.code||'').includes('permission-denied');
+  showGate(true,denied?'這是專用私人帳本，此 Google 帳號未獲存取授權。請登出並使用已授權的帳號。':'無法讀取雲端帳本。請確認網路、Firestore 已建立、規則已發布。');$('gate-retry').disabled=false;
  }
 }
 async function loadLatest(){
@@ -398,6 +420,8 @@ async function startCloud(){
   const [app,auth,store]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
   const firebase=app.initializeApp(cfg);cloud.api={...auth,...store};
   cloud.auth=auth.getAuth(firebase);cloud.db=store.getFirestore(firebase);
+  // Sensitive ledger: authentication lasts only for this browser tab/session.
+  await auth.setPersistence(cloud.auth,auth.browserSessionPersistence);
   $('gate-login').disabled=false;
   $('gate-login').addEventListener('click',async()=>{
    $('gate-login').disabled=true;$('gate-message').textContent='正在開啟 Google 登入視窗…';
@@ -577,7 +601,7 @@ async function refreshLookup(){
 
 let state=init(),storageOK=true;try{let raw=configured?null:localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(validState(parsed)) state=parsed;else{storageOK=false;}}}catch(e){storageOK=false}
 function persist(){if(configured){queueCloud();return}try{if(!storageOK){localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}else localStorage.setItem(KEY,JSON.stringify(state));$('storage-alert').classList.add('hide');$('storage-status').textContent='已儲存於本機'}catch(e){storageOK=false;$('storage-alert').classList.remove('hide');$('storage-status').textContent='未能本機儲存'}}
-function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function toast(message){if(privacyOn)return;$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
 function holding(c){return state.holdings.find(h=>h.code===c)}
 function transShares(c,cutoff=11){return state.trades.filter(t=>t.month<=cutoff).reduce((s,t)=>s+t.items.filter(x=>x.code===c).reduce((a,x)=>a+x.qty,0),0)}
 function currentShares(h){return h.shares+transShares(h.code)}
