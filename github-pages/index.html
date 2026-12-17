@@ -249,25 +249,68 @@ button.mascot.pet-launch:active{transform:scale(.94)}
 @media(max-width:700px){#pet-dialog .inside{padding:17px}.pet-stage{min-height:172px;margin-top:12px;padding:8px}#pet-dog{width:155px;height:155px}.pet-choices button{min-height:44px}.hero-mascot .pet-tag{font-size:10px;padding:3px 6px}}
 @media(prefers-reduced-motion:reduce){#pet-dog[data-motion],#pet-spark[data-active=true]{animation:none}.pet-meter span{transition:none}.pet-launch:active,.pet-choices button:active{transform:none}#pet-spark[data-active=true]{opacity:1}}
 
+
+/* Year switch, cost analysis, forecast and calendar */
+.year-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:9px 12px;background:#fff9e7;border:1px solid #ead7a6;border-radius:13px}
+.year-tools label{font-weight:750;color:#715126}.year-tools select,.cal-tools select,.pet-settings select{min-height:38px;border:1px solid #e1cfa1;background:#fffdfa;border-radius:9px;padding:6px 10px;color:inherit;font:inherit}
+.year-tools .year-info{font-size:12px;color:var(--muted);margin-left:auto}
+body.privacy-on .year-tools{display:none!important}
+.summary-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.summary-tile{min-width:0;border:1px solid #ead8ae;background:#fff9e8;padding:13px;border-radius:13px}
+.summary-tile small{color:var(--muted);display:block;margin-bottom:5px}.summary-tile strong{display:block;font-size:clamp(17px,2vw,23px);overflow-wrap:anywhere;line-height:1.25}
+.negative{color:#a24a42}.positive{color:#3e7651}
+.section-spaced{margin-top:16px}.cal-tools{display:flex;justify-content:flex-end;gap:7px;align-items:center;flex-wrap:wrap}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.cal-weekday{text-align:center;color:#856b43;font-size:12px;padding:5px 0}
+.cal-cell{min-height:78px;padding:7px 5px;border:1px solid #eadbb8;border-radius:8px;background:#fffdf6;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.cal-cell.empty-day{background:#faf5e9;border-color:#f1e8d3}.cal-day-num{font-size:12px;color:#78603a;font-weight:700}
+.cal-event{font-size:10px;border-radius:5px;background:#f8e3b1;color:#805b26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 3px}
+.cal-event.pay{background:#e5efdd;color:#466a40}.cal-more{font-size:10px;color:#847151}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:12px;color:#746348}
+.cal-legend b{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:2px}
+.forecast-graph{display:grid;gap:10px;margin:14px 0}.forecast-line{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(75px,105px);align-items:center;gap:9px;font-size:12px}
+.forecast-track{height:16px;background:#f4e7ca;border-radius:99px;overflow:hidden}.forecast-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#dcae63,#eac988)}
+.forecast-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.forecast-line.current .forecast-track span{background:#a9bc99}
+.pet-settings{border-top:1px solid #eadcba;padding-top:12px;margin-top:13px}
+.pet-settings label{display:block;font-size:12px;color:#71603e;font-weight:650}
+.pet-settings input[type=text]{width:100%;padding:8px;border:1px solid #e2d0a4;border-radius:9px;background:#fffdf6;color:var(--ink);font:inherit;min-height:38px}
+.pet-settings .pet-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0}
+.pet-settings .pet-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+.pet-settings select{width:100%}.pet-settings .pet-save-row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.pet-settings .pet-sync-label{display:flex;gap:6px;align-items:center}.pet-settings input[type=checkbox]{width:17px;height:17px;accent-color:#ad7d39}
+.pet-settings .pet-xp{font-size:12px;margin:7px 0;color:#7c5e30;font-weight:750}.pet-stage[data-room=flower]{background:radial-gradient(ellipse at 50% 80%,#f8dddc,#fff4e8)}
+.pet-stage[data-room=forest]{background:radial-gradient(ellipse at 50% 80%,#dbe8cc,#f7f6db)}
+#pet-accessory{position:absolute;pointer-events:none;font-size:25px;top:18px;left:50%;transform:translateX(-50%);z-index:2}
+body.privacy-on #pet-settings,body.privacy-on #pet-accessory{display:none!important}
+#pet-dialog{max-height:calc(100dvh - 24px)}
+@media(max-width:700px){.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-tile:last-child:nth-child(odd){grid-column:1/-1}.year-tools{gap:6px}.year-tools .year-info{flex-basis:100%;margin-left:0}.cal-cell{min-height:52px;padding:4px 2px;gap:2px}.cal-event{font-size:9px;padding:1px 2px}.cal-grid{gap:2px}.cal-weekday{font-size:10px}.cal-tools{justify-content:flex-start}.forecast-line{grid-template-columns:36px minmax(0,1fr) 82px;gap:6px}.pet-settings input[type=text],.pet-settings select{font-size:16px}.header-actions{flex-wrap:wrap;justify-content:flex-end}.nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){.cal-cell{min-height:44px}.cal-event{font-size:8px}.pet-settings .pet-fields,.pet-settings .pet-options{grid-template-columns:1fr}}
 </style>
 </head><body class="privacy-on">
 <div class="cloud-gate" id="cloud-gate"><div class="gate-card"><div class="mascot gate-mascot" role="img" aria-label="戴著奶油黃領巾、拿著金幣的 Q 版薩摩耶犬"></div><h1>ETF 股息帳本</h1><p id="gate-message" role="status">正在載入系統…</p><div class="gate-actions"><button id="gate-login" class="btn primary" disabled>使用 Google 帳號登入</button><button id="gate-retry" class="btn hide">重新讀取</button><button id="gate-signout" class="btn hide">登出</button></div><p class="small">投資紀錄僅供管理；不連接券商、不會下單。</p></div></div>
 <div class="shell cloud-locked" inert>
-<aside class="sidebar"><div class="brand"><button class="mark mascot pet-launch" data-pet-open type="button" aria-label="和薩摩耶互動" title="點我和狗狗互動"></button><div><strong>股息帳本</strong><small>ETF 收息與再投入</small></div></div><nav class="nav" aria-label="主要功能"><button data-page="dashboard" class="active"><span class="ni">◈</span>資產總覽</button><button data-page="holdings"><span class="ni">▤</span>ETF 持股</button><button data-page="income"><span class="ni">▦</span>配息日曆</button><button data-page="invest"><span class="ni">↗</span>再投入</button><button data-page="market"><span class="ni">↻</span>行情與公告</button><button data-page="notes"><span class="ni">✎</span>投資筆記</button><button data-page="records"><span class="ni">≡</span>交易與備份</button></nav><div class="asidebottom"><span class="dot"></span><span id="storage-status">本機資料儲存</span><div style="margin-top:7px">不連接券商／不自動下單</div></div></aside>
+<aside class="sidebar"><div class="brand"><button class="mark mascot pet-launch" data-pet-open type="button" aria-label="和薩摩耶互動" title="點我和狗狗互動"></button><div><strong>股息帳本</strong><small>ETF 收息與再投入</small></div></div><nav class="nav" aria-label="主要功能"><button data-page="dashboard" class="active"><span class="ni">◈</span>資產總覽</button><button data-page="holdings"><span class="ni">▤</span>ETF 持股</button><button data-page="income"><span class="ni">▦</span>配息日曆</button><button data-page="invest"><span class="ni">↗</span>再投入</button><button data-page="forecast"><span class="ni">↗</span>成長試算</button><button data-page="market"><span class="ni">↻</span>行情與公告</button><button data-page="notes"><span class="ni">✎</span>投資筆記</button><button data-page="records"><span class="ni">≡</span>交易與備份</button></nav><div class="asidebottom"><span class="dot"></span><span id="storage-status">本機資料儲存</span><div style="margin-top:7px">不連接券商／不自動下單</div></div></aside>
 <main class="main"><header class="head"><div><h1 id="page-title">資產總覽</h1><p id="page-sub">掌握你的每月現金流與存股進度</p></div><div class="header-actions"><button class="btn" id="privacy-toggle" aria-pressed="true" type="button">顯示帳本</button><button class="btn" id="sound-toggle" aria-pressed="false" aria-label="開啟提示音" type="button">音效關閉</button><button class="btn" id="top-export">匯出備份</button><button class="btn primary" id="top-add">＋ 新增 ETF</button></div></header>
 <div id="cloud-bar" class="cloud-bar hide"><div><strong id="cloud-identity">帳本</strong><span id="cloud-status" role="status" aria-live="polite">準備中</span></div><div id="cloud-controls"><button class="btn tiny" id="sync-now">立即同步</button><button class="btn tiny" id="load-cloud">載入雲端</button><button class="btn tiny" id="cloud-signout">登出</button></div></div>
+<div class="year-tools" id="year-tools"><label for="year-select">帳本年度</label><select id="year-select" aria-label="選擇帳本年度"></select><button type="button" class="btn tiny" id="year-new">＋ 建立年度</button><span class="year-info">年度切換會同步；各年實際紀錄獨立保存</span></div>
 <div id="storage-alert" class="notice hide">目前瀏覽器不允許本機儲存。資料仍可操作，請在離開前匯出備份。</div>
 <div class="market-banner"><div><strong>公開行情與配息</strong><div class="small" id="market-mini">尚未取得行情</div></div><button class="btn tiny" data-go="market">查看資料</button></div>
-<div id="privacy-shield" role="region" aria-label="隱私模式已開啟"><button class="mascot privacy-emblem pet-launch" data-pet-open type="button" aria-label="和薩摩耶互動（不解鎖帳本）"></button><span class="pet-lock-hint">點點狗狗，也可以陪牠玩</span><h2>隱私模式已開啟</h2><p>持股、成本、資產、股息、交易、筆記及個人帳號資訊已隱藏。同步仍在背景進行。</p><button id="privacy-reveal" class="btn primary" type="button">顯示私人帳本</button><small>此功能只保護畫面；使用完畢請登出。</small></div>
+<div id="privacy-shield" role="region" aria-label="隱私模式已開啟"><button class="mascot privacy-emblem pet-launch" data-pet-open type="button" aria-label="和薩摩耶互動（不解鎖帳本）"></button><span class="pet-lock-hint">點點狗狗，也可以陪牠玩</span><h2>隱私模式已開啟</h2><p>持股、成本、資產、股息、交易、筆記及個人帳號資訊已隱藏。同步仍在背景進行。</p><button id="privacy-reveal" class="btn primary" type="button">顯示私人帳本</button><small>此功能只保護畫面；閒置 5 分鐘會自動遮蔽，使用完畢仍請登出。</small></div>
 <section class="page active" id="dashboard">
 <div class="cards" id="kpis"></div>
-<div class="grid2"><div class="card"><div class="section-head"><div><h2>每月配息現金流</h2><small>2027 年預估入帳與實際入帳</small></div><span class="pill gray">NT$</span></div><div id="chart" class="chart"></div><div class="legend"><span><i class="legend-dot" style="background:#e4b75c"></i>預估</span><span><i class="legend-dot" style="background:#5a8067"></i>已登錄實際</span><span><i class="legend-dot" style="background:#a07145"></i>月領目標</span></div></div><div class="card"><div class="section-head"><div><h2>資產配置</h2><small>以目前股數及參考價計算</small></div></div><div id="allocation" class="alloc-wrap"></div><div class="goal"><div class="pair"><h3>股息目標進度</h3><strong id="goal-pct" class="green">0%</strong></div><div class="progress"><span id="goal-bar"></span></div><div class="pair small"><span id="goal-income">--</span><span id="goal-target">--</span></div><div class="inline" style="margin-top:16px"><div class="field"><label for="goal-input">月領目標（元）</label><input type="number" id="goal-input" min="0" step="100"></div><button class="btn primary" id="save-goal">更新</button></div></div></div></div>
+<div class="grid2"><div class="card"><div class="section-head"><div><h2>每月配息現金流</h2><small><span id="dash-year">2027</span> 年預估入帳與實際入帳</small></div><span class="pill gray">NT$</span></div><div id="chart" class="chart"></div><div class="legend"><span><i class="legend-dot" style="background:#e4b75c"></i>預估</span><span><i class="legend-dot" style="background:#5a8067"></i>已登錄實際</span><span><i class="legend-dot" style="background:#a07145"></i>月領目標</span></div></div><div class="card"><div class="section-head"><div><h2>資產配置</h2><small>以目前股數及參考價計算</small></div></div><div id="allocation" class="alloc-wrap"></div><div class="goal"><div class="pair"><h3>股息目標進度</h3><strong id="goal-pct" class="green">0%</strong></div><div class="progress"><span id="goal-bar"></span></div><div class="pair small"><span id="goal-income">--</span><span id="goal-target">--</span></div><div class="inline" style="margin-top:16px"><div class="field"><label for="goal-input">月領目標（元）</label><input type="number" id="goal-input" min="0" step="100"></div><button class="btn primary" id="save-goal">更新</button></div></div></div></div>
 <div class="card"><div class="section-head"><div><h2>持股配息貢獻</h2><small>期初持股＋已登錄買入，按預估年度配息排序</small></div><button class="btn tiny" data-go="holdings">管理持股</button></div><div class="table-wrap" id="dash-holding"></div></div>
-<p class="footnote">2027 年試算：已取得的公告金額與發放日優先，未公告月份沿用手動估算。公告除息日以買入月份保守推算領息資格；實際入帳需自行核對券商。收盤價非即時行情，不保證收益。</p>
+<p class="footnote"><span id="foot-year">2027</span> 年試算：已取得的公告金額與發放日優先，未公告月份沿用手動估算。公告除息日以買入月份保守推算領息資格；實際入帳需自行核對券商。收盤價非即時行情，不保證收益。</p>
 </section>
-<section class="page" id="holdings"><div class="card"><div class="section-head"><div><h2>持股清單</h2><small>修改期初股數、參考價及 12 個月份每股配息</small></div><button class="btn primary" data-action="add">＋ 新增 ETF</button></div><div class="notice info">期初股數是本計畫開始時的持股。實際新增買入請在「再投入」登錄，系統會合計持股且不會回溯增加先前月份的預估配息。</div><div class="table-wrap" id="holdings-table"></div></div></section>
-<section class="page" id="income"><div class="card"><div class="section-head"><div><h2>2027 年入帳日曆</h2><small>選擇月份可查看單檔 ETF 入帳明細</small></div><button class="btn tiny" id="income-csv">匯出月報 CSV</button></div><div class="table-wrap" id="income-table"></div></div><div class="card" style="margin-top:15px"><div class="section-head"><div><h2 id="detail-title">1 月股息明細</h2><small>預估以每股配息 × 符合模型領息資格股數計算</small></div><div class="field"><label class="sr" for="detail-month">查詢月份</label><select id="detail-month"></select></div></div><div class="table-wrap" id="income-detail"></div><div class="actualbox"><div class="inline"><div class="field"><label for="actual-income">實際入帳合計（元）</label><input type="number" min="0" step="0.01" id="actual-income" placeholder="尚未登錄"></div><button class="btn primary" id="save-actual">登錄實際</button><button class="btn" id="clear-actual">清除</button><button class="btn" id="to-plan">前往再投入</button></div><div class="statusline" id="actual-status">未填寫時維持預估，不視為實際入帳。</div></div></div></section>
+<section class="page" id="holdings"><div class="card"><div class="section-head"><div><h2>持股清單</h2><small>修改期初股數、參考價及 12 個月份每股配息</small></div><button class="btn primary" data-action="add">＋ 新增 ETF</button></div><div class="notice info">期初股數是本計畫開始時的持股。實際新增買入請在「再投入」登錄，系統會合計持股且不會回溯增加先前月份的預估配息。</div><div class="table-wrap" id="holdings-table"></div></div><div class="card section-spaced"><div class="section-head"><div><h2>持股成本與損益</h2><small>期初成本＋已登錄買入及分攤手續費</small></div></div><div class="summary-strip" id="cost-cards"></div><div id="cost-table" class="table-wrap"></div><p class="details">成本未知時不計算該筆損益與全組合報酬率。參考市值採最新可用收盤價，不是歷史年度結算價。含息損益只加本年度已登錄的整體入帳，不分配至個別 ETF；未含賣出、稅及前期股息。</p></div></section>
+<section class="page" id="income"><div class="card"><div class="section-head"><div><h2>除息與發放行事曆</h2><small>依公開公告日期顯示持有標的，不推測未公告的日期</small></div><div class="cal-tools"><button type="button" class="btn tiny" id="cal-prev" aria-label="上個月">‹</button><select id="cal-month" aria-label="行事曆月份"></select><button type="button" class="btn tiny" id="cal-next" aria-label="下個月">›</button></div></div><div id="calendar-grid" class="cal-grid" aria-label="配息行事曆"></div><div class="cal-legend"><span><b style="background:#f8e3b1"></b>除息日</span><span><b style="background:#e5efdd"></b>發放日</span></div><div class="table-wrap" id="calendar-events"></div><p class="details" id="calendar-hint"></p></div><div class="card section-spaced"><div class="section-head"><div><h2><span id="income-year">2027</span> 年入帳日曆</h2><small>選擇月份可查看單檔 ETF 入帳明細</small></div><button class="btn tiny" id="income-csv">匯出月報 CSV</button></div><div class="table-wrap" id="income-table"></div></div><div class="card" style="margin-top:15px"><div class="section-head"><div><h2 id="detail-title">1 月股息明細</h2><small>預估以每股配息 × 符合模型領息資格股數計算</small></div><div class="field"><label class="sr" for="detail-month">查詢月份</label><select id="detail-month"></select></div></div><div class="table-wrap" id="income-detail"></div><div class="actualbox"><div class="inline"><div class="field"><label for="actual-income">實際入帳合計（元）</label><input type="number" min="0" step="0.01" id="actual-income" placeholder="尚未登錄"></div><button class="btn primary" id="save-actual">登錄實際</button><button class="btn" id="clear-actual">清除</button><button class="btn" id="to-plan">前往再投入</button></div><div class="statusline" id="actual-status">未填寫時維持預估，不視為實際入帳。</div></div></div></section>
 <section class="page" id="invest"><div class="split"><div class="card"><div class="section-head"><div><h2>當月再投入試算</h2><small>預設 00713／0056／00878 比例 40／30／30</small></div></div><div class="formgrid"><div class="field"><label for="plan-month">月份</label><select id="plan-month"></select></div><div class="field"><label for="plan-income">本月股息（元）</label><input id="plan-income" type="number" min="0" step="0.01"><small id="plan-income-kind"></small></div><div class="field"><label for="plan-carry">上期剩餘現金（元）</label><input id="plan-carry" type="number" min="0" step="0.01"></div><div class="field"><label for="plan-fee">預留手續費（元）</label><input id="plan-fee" type="number" min="0" step="0.01" value="60"></div></div><div class="calc-card"><div class="label-small">當月可投入資金（扣除預留手續費）</div><div class="num green" id="available">NT$ 0</div></div><div class="purchase-grid" id="purchase-cards"></div><div id="plan-error" class="error"></div><div class="pair"><span>預估買入金額</span><strong class="money" id="plan-spent">$0</strong></div><div class="pair"><span>剩餘現金</span><strong id="plan-left">$0</strong></div><div class="setting-actions"><button class="btn" id="copy-plan">複製買入清單</button><button class="btn primary" id="record-plan">登錄已成交</button></div><p class="details">試算不會產生實際交易。登錄已成交時，可修改實際成交股數、價格和總手續費。只有確認後才累加持股。</p></div><div class="card"><div class="section-head"><h2>本月持股配息明細</h2></div><div id="plan-detail" class="table-wrap compact"></div><p class="details" id="plan-remark">尚未登錄實際入帳前，買入股數僅供預估。</p></div></div></section>
+<section class="page" id="forecast"><div class="card"><div class="section-head"><div><h2>股息成長試算</h2><small>用你設定的假設估算再投入，不會下單或改動帳本</small></div><button class="btn tiny" id="forecast-base-reset" type="button">帶入目前預估</button></div><div class="formgrid">
+<div class="field"><label for="forecast-base">起始月均股息（元）</label><input id="forecast-base" type="number" min="0" max="100000000" step="100" value="0"></div>
+<div class="field"><label for="forecast-yield">新投入資金年化配息率假設（%）</label><input id="forecast-yield" type="number" min="0" max="20" step="0.1" value="4"><small>4% 是可修改的試算示例，不代表實際 ETF 殖利率。</small></div>
+<div class="field"><label for="forecast-reinvest">股息再投入比例（%）</label><input id="forecast-reinvest" type="number" min="0" max="100" step="1" value="100"></div>
+<div class="field"><label for="forecast-extra">每月額外投入（元）</label><input id="forecast-extra" type="number" min="0" max="10000000" step="100" value="0"></div>
+</div><div class="notice info">以年度末投入當年股息及額外投入，假設既有股息不變、新投入資金每年提供相同假設配息率；未計入價格波動、配息變動、稅費、零股限制及通膨。</div><div class="summary-strip" id="forecast-summary"></div><div class="forecast-graph" id="forecast-graph" aria-label="月均股息成長比較"></div><div class="table-wrap" id="forecast-table"></div><p class="details">結果是情境試算，不是保證收益。若起始股息未公告或預估不完整，可自行改為較保守的金額。</p></div></section>
 <section class="page" id="market">
 <div class="market-article">
 <div class="card"><div class="section-head"><div><h2>行情更新</h2><small id="market-meta">等待資料</small></div></div><div id="market-read-status" role="status" class="notice info">尚未讀取公開行情</div><div class="setting-actions"><button class="btn primary" id="market-reload">重新讀取行情</button><button class="btn" id="market-import">匯入公開行情 JSON</button><input class="sr" id="market-file" type="file" accept=".json,application/json"></div><p class="details">網站部署後定時擷取上市／上櫃最新可用的收盤資料，非盤中即時報價。重新讀取只讀已發布的快照，不會直接改動持股或實際配息。</p></div>
@@ -278,28 +321,30 @@ button.mascot.pet-launch:active{transform:scale(.94)}
 <section class="page" id="notes"><div class="card"><div class="section-head"><div><h2>我的投資筆記本</h2><small>記下投資心得、觀察與下一步計畫。</small></div><button class="btn primary" id="note-new" type="button">＋ 新增筆記</button></div><div class="note-toolbar"><input id="note-search" type="search" placeholder="搜尋標題、內容或日期" aria-label="搜尋筆記" autocomplete="off"><span class="small" id="note-summary" role="status"></span></div><div id="note-list" class="note-list"></div><p class="footnote">筆記與私人帳本一起同步及備份，不會上傳至公開 GitHub。</p></div></section>
 </main></div>
 
+<dialog class="modal" id="year-dialog" aria-labelledby="year-title"><form class="inside" id="year-form"><button type="button" class="close" data-close="year-dialog" aria-label="關閉年度設定">×</button><h2 id="year-title">建立新年度</h2><div class="field" style="margin-top:12px"><label for="new-year">西元年度</label><input id="new-year" type="number" min="2000" max="2100" step="1" required></div><div class="field" style="margin-top:12px"><label for="year-mode">期初持股設定</label><select id="year-mode"><option value="blank">空白年度（自行輸入）</option><option value="carry">從目前年度期末持股承接</option></select><small id="year-mode-hint">承接只允許建立下一年度，將複製目前累計股數、已知平均成本及配息假設，不複製實際入帳與交易。</small></div><p class="small" id="year-error" role="alert"></p><div class="actions"><button type="button" class="btn" data-close="year-dialog">取消</button><button type="submit" class="btn primary">建立年度</button></div></form></dialog>
 <dialog class="modal" id="pet-dialog" aria-labelledby="pet-title"><div class="inside"><button class="close" type="button" data-close="pet-dialog" aria-label="關閉狗狗小窩">×</button>
 <div class="pet-heading"><h2 id="pet-title">薩摩耶的小窩</h2><p>今天也要陪你慢慢存、慢慢走。</p></div>
-<div class="pet-stage"><button type="button" class="mascot" id="pet-dog" aria-label="摸摸狗狗" data-motion="idle"></button><span id="pet-spark" aria-hidden="true"></span></div>
+<div class="pet-stage"><button type="button" class="mascot" id="pet-dog" aria-label="摸摸狗狗" data-motion="idle"></button><span id="pet-spark" aria-hidden="true"></span><span id="pet-accessory" aria-hidden="true"></span></div>
 <div class="pet-speech" id="pet-speech" role="status" aria-live="polite">汪！你來啦！摸摸我的頭吧 ♡</div>
 <div class="pet-mood"><span id="pet-mood-label">心情：等你陪伴</span><span id="pet-score">50 / 100</span></div>
 <div class="pet-meter" role="progressbar" aria-label="狗狗心情" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span id="pet-meter-fill"></span></div>
 <div class="pet-choices"><button type="button" class="btn" data-pet-action="pet"><span aria-hidden="true">✋</span> 摸摸</button><button type="button" class="btn" data-pet-action="feed"><span aria-hidden="true">🦴</span> 餵點心</button><button type="button" class="btn" data-pet-action="play"><span aria-hidden="true">🎾</span> 玩球</button><button type="button" class="btn" data-pet-action="rest"><span aria-hidden="true">☾</span> 休息</button></div>
-<p class="pet-footnote">只在這次瀏覽中互動，不會消耗股息、寫入帳本或上傳紀錄。</p>
+<div id="pet-settings" class="pet-settings"><div class="pet-xp" id="pet-xp">親密度：0</div><div class="pet-fields"><div><label for="pet-name">狗狗名字</label><input id="pet-name" type="text" maxlength="20" placeholder="薩摩耶" autocomplete="off"></div><div><label for="pet-outfit">小配件</label><select id="pet-outfit"><option value="none">原本造型</option><option value="bow">蝴蝶結（親密度 10）</option><option value="crown">小皇冠（親密度 30）</option></select></div></div><div class="pet-options"><div><label for="pet-room">小窩色彩</label><select id="pet-room"><option value="cream">奶油黃</option><option value="flower">櫻花粉（親密度 15）</option><option value="forest">森林綠（親密度 40）</option></select></div></div><div class="pet-save-row"><label class="pet-sync-label"><input id="pet-sync" type="checkbox"> 保存至私人帳本</label><button type="button" class="btn tiny" id="pet-save">套用設定</button></div><p class="small" id="pet-setting-status" role="status"></p></div><p class="pet-footnote" id="pet-footer">互動不消耗股息；隱私模式只提供不保存的陪伴。</p>
 </div></dialog>
 
-<dialog id="note-dialog" class="modal" aria-labelledby="note-dialog-title"><form id="note-form" class="inside"><button type="button" class="close" data-close="note-dialog" aria-label="關閉筆記">×</button><h2 id="note-dialog-title">新增筆記</h2><div class="formgrid" style="margin-top:14px"><div class="field"><label for="note-date">日期</label><input id="note-date" type="date" required></div><div class="field"><label for="note-title">標題</label><input id="note-title" type="text" maxlength="100" required placeholder="這次想記下什麼？" autocomplete="off"></div></div><div class="field" style="margin-top:14px"><label for="note-body">筆記內容</label><textarea id="note-body" maxlength="2000" required placeholder="記下你的投資想法……"></textarea><span class="note-count" id="note-count">0 / 2000</span></div><p class="small" id="note-error" role="alert" style="color:#9a4137"></p><div class="actions"><button class="btn" type="button" data-close="note-dialog">取消</button><button class="btn primary" type="submit" id="note-save">儲存筆記</button></div></form></dialog>
+<dialog id="note-dialog" class="modal" aria-labelledby="note-dialog-title"><form id="note-form" class="inside"><button type="button" class="close" data-close="note-dialog" aria-label="關閉筆記">×</button><h2 id="note-dialog-title">新增筆記</h2><div class="formgrid" style="margin-top:14px"><div class="field"><label for="note-date">日期</label><input id="note-date" type="date" required></div><div class="field"><label for="note-title">標題</label><input id="note-title" type="text" maxlength="100" required placeholder="這次想記下什麼？" autocomplete="off"></div></div><div class="field" style="margin-top:14px"><label for="note-body">筆記內容</label><textarea id="note-body" maxlength="2000" required placeholder="記下你的投資想法……（閒置 5 分鐘未儲存會關閉）"></textarea><span class="note-count" id="note-count">0 / 2000</span></div><p class="small" id="note-error" role="alert" style="color:#9a4137"></p><div class="actions"><button class="btn" type="button" data-close="note-dialog">取消</button><button class="btn primary" type="submit" id="note-save">儲存筆記</button></div></form></dialog>
 <dialog id="holding-dialog" class="modal"><form id="holding-form" class="inside"><button type="button" class="close" data-close="holding-dialog" aria-label="關閉">×</button><h2 id="holding-title">新增 ETF</h2><p class="small">輸入 ETF 代號，自動帶入公開行情資料。確認名稱與持有股數後儲存。</p><div class="lookup-code-row"><div class="field"><label for="edit-code">ETF 代號</label><input id="edit-code" required maxlength="15" list="etf-code-list" autocomplete="off" placeholder="例如 0050、00981A" inputmode="text" autocapitalize="characters"><datalist id="etf-code-list"></datalist></div><div class="lookup-tools"><button type="button" class="btn" id="lookup-refresh">重新讀取行情</button><button type="button" class="btn tiny" id="lookup-import">匯入行情</button><input class="sr" id="lookup-file" type="file" accept=".json,application/json"></div></div>
 <div class="lookup-status" id="lookup-status" data-kind="neutral" role="status" aria-live="polite">輸入完整ETF代號，即可查找。</div><button type="button" id="lookup-existing" class="btn primary hide lookup-existing">編輯已有持股</button><div class="notice hide" id="lookup-foreign">此為外幣加掛 ETF。新臺幣帳本不會直接使用外幣收盤價與配息值；請自行確認匯率，填入新臺幣參考值。</div>
-<div class="formgrid"><div class="field"><label for="edit-name">ETF 名稱（自動帶入，可編輯）</label><input id="edit-name" required maxlength="40"></div><div class="field"><label for="edit-type">資產類別（自動判別，可確認）</label><select id="edit-type"><option value="stock">股票 ETF</option><option value="bond">債券 ETF</option><option value="other">其他／個股</option></select></div><div class="field"><label for="edit-shares">期初持股（股）</label><input type="number" id="edit-shares" min="0" step="1" required></div><div class="field"><label for="edit-price">參考股價（新臺幣）</label><input type="number" id="edit-price" min="0" step="0.0001" required></div></div><section class="lookup-history hide" id="lookup-history"><div class="section-head"><div><h3>配息紀錄與最新公告</h3><small>最多顯示最近 12 筆</small></div></div><p class="details" style="margin:0 0 10px" id="lookup-history-note"></p><div class="table-wrap" id="lookup-history-table"></div></section><details class="lookup-manual" id="manual-forecast"><summary>選填：未公告月份的手動配息估算</summary><p class="details">已取得公告月份會自動優先套入；若未公告，可在此加入每股估算值，沒有估算時留 0。</p><div class="monthgrid lookup-forecast-grid" id="edit-divs"></div></details><div class="error" id="edit-error"></div><div class="actions"><button type="button" class="btn danger hide" id="delete-holding">移除 ETF</button><button type="button" class="btn" data-close="holding-dialog">取消</button><button type="submit" class="btn primary" id="holding-submit">儲存持股</button></div></form></dialog>
+<div class="formgrid"><div class="field"><label for="edit-name">ETF 名稱（自動帶入，可編輯）</label><input id="edit-name" required maxlength="40"></div><div class="field"><label for="edit-type">資產類別（自動判別，可確認）</label><select id="edit-type"><option value="stock">股票 ETF</option><option value="bond">債券 ETF</option><option value="other">其他／個股</option></select></div><div class="field"><label for="edit-shares">期初持股（股）</label><input type="number" id="edit-shares" min="0" step="1" required></div><div class="field"><label for="edit-price">參考股價（新臺幣）</label><input type="number" id="edit-price" min="0" step="0.0001" required></div></div><div class="field" style="margin-top:12px"><label for="edit-cost">期初每股平均成本（選填，新臺幣）</label><input id="edit-cost" type="number" min="0" max="10000000" step="0.0001" placeholder="未知時留空"><small>填入券商顯示的期初持股平均成本（不含本年度已登錄買入），不要填目前股價。</small></div><section class="lookup-history hide" id="lookup-history"><div class="section-head"><div><h3>配息紀錄與最新公告</h3><small>最多顯示最近 12 筆</small></div></div><p class="details" style="margin:0 0 10px" id="lookup-history-note"></p><div class="table-wrap" id="lookup-history-table"></div></section><details class="lookup-manual" id="manual-forecast"><summary>選填：未公告月份的手動配息估算</summary><p class="details">已取得公告月份會自動優先套入；若未公告，可在此加入每股估算值，沒有估算時留 0。</p><div class="monthgrid lookup-forecast-grid" id="edit-divs"></div></details><div class="error" id="edit-error"></div><div class="actions"><button type="button" class="btn danger hide" id="delete-holding">移除 ETF</button><button type="button" class="btn" data-close="holding-dialog">取消</button><button type="submit" class="btn primary" id="holding-submit">儲存持股</button></div></form></dialog>
 <dialog id="record-dialog" class="modal"><form class="inside" id="record-form"><button type="button" class="close" data-close="record-dialog" aria-label="關閉">×</button><h2>確認已成交紀錄</h2><p class="small">請依券商實際成交內容修改。確認後將累加持股並記錄現金餘額，不會送出交易。</p><div class="formgrid" style="margin-top:15px"><div class="field"><label for="rec-income">實際入帳股息（元）</label><input id="rec-income" type="number" min="0" step="0.01" required></div><div class="field"><label for="rec-carry">實際上期現金（元）</label><input id="rec-carry" type="number" min="0" step="0.01" required></div><div class="field"><label for="rec-fee">實際總手續費（元）</label><input id="rec-fee" type="number" min="0" step="0.01" required></div></div><div class="purchase-grid" id="record-inputs"></div><div class="pair"><span>預計扣款（含手續費）</span><strong id="rec-cost">--</strong></div><div class="pair"><span>剩餘現金</span><strong id="rec-balance">--</strong></div><div class="error" id="record-error"></div><div class="actions"><button type="button" class="btn" data-close="record-dialog">取消</button><button class="btn primary" type="submit" id="record-submit">確認登錄</button></div></form></dialog><div class="toast" role="status" id="toast"></div>
 <script src="./firebase-config.js"></script>
 <script>
 'use strict';
-const KEY='etf-ledger-public-local-v2', YEAR=2027, codes=['00713','0056','00878'];
+const KEY='etf-ledger-public-local-v2', DEFAULT_YEAR=2027, codes=['00713','0056','00878'];
 const $=id=>document.getElementById(id);
 const zeros=()=>Array(12).fill(0);
-function init(){return {version:1,year:YEAR,target:20000,weights:[40,30,30],fee:60,actual:Array(12).fill(null),trades:[],holdings:[
+let YEAR=DEFAULT_YEAR;
+function init(year=DEFAULT_YEAR){return {version:1,year,target:20000,weights:[40,30,30],fee:60,actual:Array(12).fill(null),trades:[],holdings:[
  {code:'00713',name:'元大台灣高息低波',type:'stock',shares:0,price:0,div:zeros()},
  {code:'0056',name:'元大高股息',type:'stock',shares:0,price:0,div:zeros()},
  {code:'00878',name:'國泰永續高股息',type:'stock',shares:0,price:0,div:zeros()}
@@ -317,7 +362,22 @@ function validNotes(notes){
  }
  return true;
 }
-function validState(s){if(!s||!validNotes(s.notes)||s.version!==1||s.year!==YEAR||!Array.isArray(s.holdings)||!s.holdings.length||s.holdings.length>200||!Array.isArray(s.actual)||s.actual.length!==12||!Array.isArray(s.trades)||s.trades.length>12)return false;const seen=new Set();for(const h of s.holdings){if(!h||typeof h.code!=='string'||!h.code.trim()||h.code.length>15||seen.has(h.code)||typeof h.name!=='string'||h.name.length>40||!['stock','bond','other'].includes(h.type)||!Number.isInteger(h.shares)||h.shares<0||h.shares>1e9||!Number.isFinite(h.price)||h.price<0||h.price>1e7||!Array.isArray(h.div)||h.div.length!==12||h.div.some(v=>!Number.isFinite(v)||v<0||v>1e7))return false;seen.add(h.code)}const months=new Set();for(const t of s.trades){if(!t||!Number.isInteger(t.month)||t.month<0||t.month>11||months.has(t.month)||!Array.isArray(t.items)||t.items.length>3||t.items.some(x=>!x||!seen.has(x.code)||!Number.isInteger(x.qty)||x.qty<0||!Number.isFinite(x.price)||x.price<=0)||![t.income,t.carry,t.fee,t.balance].every(x=>Number.isFinite(x)&&x>=0))return false;months.add(t.month)}return codes.every(c=>seen.has(c))&&s.actual.every(v=>v===null||Number.isFinite(v)&&v>=0)&&Array.isArray(s.weights)&&s.weights.length===3&&s.weights.every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&Number.isFinite(s.target)&&s.target>=0&&Number.isFinite(s.fee)&&s.fee>=0;}
+function validAnnual(s){if(!s||s.version!==1||!Number.isInteger(s.year)||s.year<2000||s.year>2100||!Array.isArray(s.holdings)||!s.holdings.length||s.holdings.length>200||!Array.isArray(s.actual)||s.actual.length!==12||!Array.isArray(s.trades)||s.trades.length>12)return false;const seen=new Set();for(const h of s.holdings){if(!h||typeof h.code!=='string'||!h.code.trim()||h.code.length>15||seen.has(h.code)||typeof h.name!=='string'||h.name.length>40||!['stock','bond','other'].includes(h.type)||!Number.isInteger(h.shares)||h.shares<0||h.shares>1e9||!Number.isFinite(h.price)||h.price<0||h.price>1e7||!(h.cost==null||Number.isFinite(h.cost)&&h.cost>=0&&h.cost<=1e7)||!Array.isArray(h.div)||h.div.length!==12||h.div.some(v=>!Number.isFinite(v)||v<0||v>1e7))return false;seen.add(h.code)}const months=new Set();for(const t of s.trades){if(!t||!Number.isInteger(t.month)||t.month<0||t.month>11||months.has(t.month)||!Array.isArray(t.items)||t.items.length>3||t.items.some(x=>!x||!seen.has(x.code)||!Number.isInteger(x.qty)||x.qty<0||!Number.isFinite(x.price)||x.price<=0)||![t.income,t.carry,t.fee,t.balance].every(x=>Number.isFinite(x)&&x>=0))return false;months.add(t.month)}return codes.every(c=>seen.has(c))&&s.actual.every(v=>v===null||Number.isFinite(v)&&v>=0)&&Array.isArray(s.weights)&&s.weights.length===3&&s.weights.every(v=>Number.isFinite(v)&&v>=0&&v<=100)&&Number.isFinite(s.target)&&s.target>=0&&Number.isFinite(s.fee)&&s.fee>=0;}
+
+function validPet(p){return p===undefined||p&&typeof p==='object'&&!Array.isArray(p)&&typeof p.name==='string'&&p.name.length<=20&&Number.isInteger(p.xp)&&p.xp>=0&&p.xp<=10000&&['none','bow','crown'].includes(p.outfit)&&['cream','flower','forest'].includes(p.room)&&(p.enabled===undefined||typeof p.enabled==='boolean')&&(p.outfit==='none'||p.outfit==='bow'&&p.xp>=10||p.outfit==='crown'&&p.xp>=30)&&(p.room==='cream'||p.room==='flower'&&p.xp>=15||p.room==='forest'&&p.xp>=40)}
+function validState(s){
+ if(!validAnnual(s)||!validNotes(s.notes)||!validPet(s.pet))return false;
+ if(s.history===undefined)return true;
+ if(!s.history||typeof s.history!=='object'||Array.isArray(s.history)||Object.keys(s.history).length>19)return false;
+ return Object.entries(s.history).every(([key,v])=>/^[0-9]{4}$/.test(key)&&Number(key)!==s.year&&v&&v.year===Number(key)&&validAnnual(v)&&v.history===undefined&&v.notes===undefined&&v.pet===undefined)
+}
+function annualSnapshot(s){return {version:1,year:s.year,target:s.target,weights:[...s.weights],fee:s.fee,actual:[...s.actual],trades:JSON.parse(JSON.stringify(s.trades)),holdings:JSON.parse(JSON.stringify(s.holdings))}}
+function makeYearState(s,year,annual){
+ const history={...(s.history||{})};history[String(s.year)]=annualSnapshot(s);delete history[String(year)];
+ const next={...annualSnapshot(annual),history};
+ if(s.notes!==undefined)next.notes=s.notes;if(s.pet!==undefined)next.pet=s.pet;
+ return next
+}
 // Cloud: public config only; all personal data is account-scoped.
 const cfg=window.ETF_FIREBASE_CONFIG||{};
 const configured=['apiKey','authDomain','projectId','appId'].every(k=>typeof cfg[k]==='string' && cfg[k].trim() && !cfg[k].includes('請貼上'));
@@ -337,11 +397,13 @@ function showGate(on,msg=''){
  if(msg)$('gate-message').textContent=msg;
 }
 function closeModals(){for(const el of document.querySelectorAll('dialog[open]'))el.close()}
-let privacyOn=true,soundEnabled=false,audioContext=null;
+let privacyOn=true,soundEnabled=false,audioContext=null,lastActivity=Date.now(),privacyTimer=null;
+function bumpPrivacy(){lastActivity=Date.now();clearTimeout(privacyTimer);if(!privacyOn)privacyTimer=setTimeout(checkPrivacy,300000)}
+function checkPrivacy(){if(!privacyOn&&Date.now()-lastActivity>=300000)setPrivacy(true);else if(!privacyOn){clearTimeout(privacyTimer);privacyTimer=setTimeout(checkPrivacy,Math.max(1000,300000-(Date.now()-lastActivity)))}}
 function setPrivacy(on){
  privacyOn=!!on;
- if(privacyOn){closeModals();$('toast').classList.remove('show');$('toast').textContent='';setSound(false);if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});}
- document.body.classList.toggle('privacy-on',privacyOn);
+ if(privacyOn){closeModals();$('pet-title').textContent='薩摩耶的小窩';$('pet-name').value='';$('pet-accessory').textContent='';document.querySelector('.pet-stage').dataset.room='cream';$('toast').classList.remove('show');$('toast').textContent='';setSound(false);if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});}
+ document.body.classList.toggle('privacy-on',privacyOn);if(privacyOn)clearTimeout(privacyTimer);else bumpPrivacy();
  const toggle=$('privacy-toggle');toggle.setAttribute('aria-pressed',String(privacyOn));toggle.textContent=privacyOn?'顯示帳本':'隱藏帳本';
  document.querySelector('.nav').inert=privacyOn;
  document.querySelectorAll('.page').forEach(p=>p.inert=privacyOn);
@@ -349,6 +411,9 @@ function setPrivacy(on){
 $('privacy-toggle').addEventListener('click',()=>setPrivacy(!privacyOn));
 $('privacy-reveal').addEventListener('click',()=>{setPrivacy(false);$('privacy-toggle').focus()});
 setPrivacy(true);
+for(const event of ['pointerdown','keydown','touchstart','scroll','input'])document.addEventListener(event,()=>{if(!privacyOn){if(Date.now()-lastActivity>=300000){setPrivacy(true);return}if(Date.now()-lastActivity>=1000)bumpPrivacy()}},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPrivacy()});
+window.addEventListener('focus',checkPrivacy);
 // No imported audio files, no external fetches, no autoplay. All hints are short local synthesis.
 function setSound(on){soundEnabled=!!on;const b=$('sound-toggle');b.textContent=soundEnabled?'音效開啟':'音效關閉';b.setAttribute('aria-pressed',String(soundEnabled));b.setAttribute('aria-label',soundEnabled?'關閉提示音':'開啟提示音')}
 async function playHint(kind='tap'){
@@ -365,8 +430,37 @@ async function playHint(kind='tap'){
 $('sound-toggle').addEventListener('click',()=>{setSound(!soundEnabled);if(soundEnabled)playHint('success');else if(audioContext?.state==='running')audioContext.suspend().catch(()=>{})});
 setSound(false);
 
-// Pet interaction intentionally never reads or writes state, Firebase or browser storage.
-let petMood=50,petResting=false,petLastAction=0,petVisualTimer=0,petSparkTimer=0;
+// Pet play is ephemeral by default; optional settings save only through private ledger while unlocked.
+let petMood=50,petResting=false,petLastAction=0,petVisualTimer=0,petSparkTimer=0,petLocal={name:'',xp:0,outfit:'none',room:'cream'},petUseCloud=false,petPreference=null;
+function resetPetSession(){petLocal={name:'',xp:0,outfit:'none',room:'cream'};petUseCloud=false;petPreference=null;petMood=50;petResting=false;petLastAction=0;petResetVisual()}
+function petConfig(){return petUseCloud&&state.pet?state.pet:petLocal}
+function petAllowed(outfit,room,xp){return (outfit==='none'||outfit==='bow'&&xp>=10||outfit==='crown'&&xp>=30)&&(room==='cream'||room==='flower'&&xp>=15||room==='forest'&&xp>=40)}
+function petRenderSettings(){
+ const locked=privacyOn,p=locked?{name:'',xp:0,outfit:'none',room:'cream'}:petConfig();
+ $('pet-title').textContent=p.name?p.name+' 的小窩':'薩摩耶的小窩';
+ $('pet-accessory').textContent=p.outfit==='bow'?'🎀':p.outfit==='crown'?'👑':'';
+ document.querySelector('.pet-stage').dataset.room=p.room;
+ $('pet-xp').textContent='親密度：'+p.xp+' · '+(p.xp>=40?'最棒夥伴':p.xp>=15?'熟悉的朋友':'新朋友');
+ if(!locked){$('pet-name').value=p.name;$('pet-outfit').value=p.outfit;$('pet-room').value=p.room;$('pet-sync').checked=petUseCloud;
+ for(const opt of $('pet-outfit').options)opt.disabled=!petAllowed(opt.value,'cream',p.xp);
+ for(const opt of $('pet-room').options)opt.disabled=!petAllowed('none',opt.value,p.xp)}
+ $('pet-footer').textContent=locked?'隱私模式：本次互動不讀取或保存狗狗設定。':petUseCloud?'養成紀錄會與私人帳本同步，不會消耗股息。':'未啟用保存；重新整理會重置養成紀錄。';
+}
+$('pet-save').addEventListener('click',()=>{
+ if(privacyOn)return;
+ const prev=petConfig(),next={name:$('pet-name').value.trim().slice(0,20),xp:prev.xp,outfit:$('pet-outfit').value,room:$('pet-room').value};
+ if(!validPet(next)||!petAllowed(next.outfit,next.room,next.xp)){$('pet-setting-status').textContent='這個造型尚未解鎖。';return}
+ const sync=$('pet-sync').checked;
+ if(sync){
+  next.enabled=true;const nextState={...state,pet:next};if(!payloadValid(JSON.stringify(nextState))){$('pet-setting-status').textContent='帳本容量不足，設定未保存。';return}
+  state.pet=next;petUseCloud=true;petPreference=true;persist()
+ }else{
+  petLocal=next;petUseCloud=false;petPreference=false;
+  // Persist opt-out only if a saved pet already exists; no further play data is saved.
+  if(state.pet&&state.pet.enabled!==false){state.pet={...state.pet,enabled:false};persist()}
+ }
+ petRenderSettings();$('pet-setting-status').textContent=sync?'已設定保存，請確認雲端同步狀態。':'已套用當次設定，停止後續保存。'
+});
 const petResponses={
  pet:{add:8,symbol:'♡',motion:'pet',lines:['被摸摸好舒服！再一下下嘛 ♡','嘿嘿，最喜歡你的摸摸了！','汪！今天也辛苦啦！']},
  feed:{add:12,symbol:'🦴',motion:'feed',lines:['喀滋！點心好香，謝謝你！','好吃！尾巴停不下來啦！','吃飽啦，陪你繼續記帳！']},
@@ -386,7 +480,8 @@ function petResetVisual(){
 }
 function petOpen(){
  if(document.querySelector('.shell').inert||$('pet-dialog').open)return;
- petUpdate();$('pet-dialog').showModal();
+ if(privacyOn){petMood=50;petResting=false;petResetVisual()}else{petUseCloud=petPreference===null?!!state.pet&&state.pet.enabled!==false:petPreference&&!!state.pet&&state.pet.enabled!==false;if(!petUseCloud&&state.pet&&petPreference===null){petLocal={...state.pet};petPreference=false;}}
+ $('pet-setting-status').textContent='';petUpdate();petRenderSettings();$('pet-dialog').showModal();
  $('pet-dog').focus({preventScroll:true});
 }
 function petAct(kind){
@@ -400,6 +495,13 @@ function petAct(kind){
  dog.dataset.motion=response.motion;spark.textContent=response.symbol;spark.dataset.active='true';
  $('pet-speech').textContent=response.lines[Math.floor(Math.random()*response.lines.length)];
  petUpdate();
+ if(!privacyOn){
+  const p=petConfig(),next={...p,xp:Math.min(10000,p.xp+1)};
+  if(petUseCloud&&state.pet){if(payloadValid(JSON.stringify({...state,pet:next}))){state.pet=next;persist()}}else petLocal=next;
+  $('pet-xp').textContent='親密度：'+next.xp+' · '+(next.xp>=40?'最棒夥伴':next.xp>=15?'熟悉的朋友':'新朋友');
+  for(const opt of $('pet-outfit').options)opt.disabled=!petAllowed(opt.value,'cream',next.xp);
+  for(const opt of $('pet-room').options)opt.disabled=!petAllowed('none',opt.value,next.xp);
+ }
  petSparkTimer=setTimeout(()=>spark.dataset.active='false',1000);
  if(!petResting)petVisualTimer=setTimeout(()=>dog.dataset.motion='idle',850);
  if(!privacyOn)playHint(kind==='rest'?'tap':'success');
@@ -497,7 +599,7 @@ async function flushCloud(){
 async function loadSession(user){
  const token=++cloud.generation;cloud.unsubscribe?.();cloud.unsubscribe=null;clearTimeout(cloud.timer);
  cloud.user=user;cloud.draftWritten=null;cloud.ready=false;cloud.busy=false;cloud.conflict=false;cloud.pending=null;cloud.buffered=null;cloud.last=null;cloud.revision=0;
- setPrivacy(true);setSound(false);$('note-search').value='';state=init();renderAll();$('cloud-bar').classList.add('hide');
+ setPrivacy(true);setSound(false);resetPetSession();$('note-search').value='';state=init();renderAll();$('cloud-bar').classList.add('hide');
  $('gate-login').classList.toggle('hide',!!user);$('gate-retry').classList.toggle('hide',!user);
  $('gate-signout').classList.toggle('hide',!user);$('gate-login').disabled=false;
  if(!user){showGate(true,'僅限已授權的 Google 帳號使用。關閉分頁後，請重新登入以保護私人帳本。');return}
@@ -650,7 +752,7 @@ function applyMarket(raw,from='公開行情快照'){
  try{if(next.updatedAt)localStorage.setItem(marketCacheKey,JSON.stringify(next));}catch(e){}
  marketReadStatus=next.updatedAt?'已讀取'+from:'已讀取初始檔；尚未執行第一次行情擷取';
  // Preserve unsubmitted reinvestment inputs or cash-entry form on refresh.
- renderDashboard();renderHoldings();renderRecords();if(activePage!=='income'||document.activeElement?.id!=='actual-income')renderIncome();renderMarket();if($('holding-dialog').open){refreshLookupOptions();renderLookup()}
+ renderDashboard();renderHoldings();renderCosts();renderCalendar();if(activePage!=='forecast')renderForecast(true);else renderForecast(false);renderRecords();if(activePage!=='income'||document.activeElement?.id!=='actual-income')renderIncome();renderMarket();if($('holding-dialog').open){refreshLookupOptions();renderLookup()}
  return true;
 }
 async function refreshMarket(){
@@ -756,8 +858,8 @@ function amount(m){return state.actual[m]===null?forecasts()[m]:state.actual[m]}
 function currentMonth(){return Number($('detail-month').value)||0}
 function mOptions(){return Array.from({length:12},(_,i)=>`<option value="${i}">${i+1} 月</option>`).join('')}
 $('detail-month').innerHTML=mOptions();$('plan-month').innerHTML=mOptions();
-const titles={dashboard:['資產總覽','掌握你的每月現金流與存股進度'],holdings:['ETF 持股管理','集中管理持股、參考價及股息假設'],income:['配息日曆','逐月追蹤預估股息與實際入帳'],market:['行情與配息公告','查看每日收盤價、最新除息與發放日期'],invest:['股息再投入','使用當月股息試算買入零股並登錄實際紀錄'],notes:['投資筆記','記錄存股日常與投資心得'],records:['交易與備份','查看已登錄買入及保管你的資料']};
-let activePage='dashboard';function navigate(next){if(!titles[next])return;activePage=next;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('active',e.id===next));document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('active',e.dataset.page===next));$('page-title').textContent=titles[next][0];$('page-sub').textContent=titles[next][1];if(next==='invest')loadPlan();if(next==='income')renderIncome();if(next==='market')renderMarket();if(next==='notes')renderNotes();playHint('tap');window.scrollTo({top:0,behavior:'instant'})}
+const titles={dashboard:['資產總覽','掌握你的每月現金流與存股進度'],holdings:['ETF 持股管理','集中管理持股、參考價及股息假設'],income:['配息日曆','逐月追蹤預估股息與實際入帳'],market:['行情與配息公告','查看每日收盤價、最新除息與發放日期'],invest:['股息再投入','使用當月股息試算買入零股並登錄實際紀錄'],notes:['投資筆記','記錄存股日常與投資心得'],forecast:['股息成長試算','用可調整假設估算長期股息'],records:['交易與備份','查看已登錄買入及保管你的資料']};
+let activePage='dashboard';function navigate(next){if(!titles[next])return;activePage=next;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('active',e.id===next));document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('active',e.dataset.page===next));$('page-title').textContent=titles[next][0];$('page-sub').textContent=titles[next][1];if(next==='invest')loadPlan();if(next==='income')renderIncome();if(next==='market')renderMarket();if(next==='notes')renderNotes();if(next==='forecast')renderForecast(true);if(next==='income')renderCalendar();playHint('tap');window.scrollTo({top:0,behavior:'instant'})}
 function tableRow(h){return `<tr><td class="code"><strong>${esc(h.code)}</strong><small>${esc(h.name)}</small></td><td class="r">${fmt(currentShares(h))}</td><td class="r">${cash(annual(h))}</td><td class="r">${cash(market(h))}</td></tr>`}
 function renderDashboard(){const f=forecasts(),ann=f.reduce((a,b)=>a+b,0),avg=ann/12,mv=state.holdings.reduce((s,h)=>s+market(h),0),actualTotal=state.actual.reduce((s,v)=>s+(v??0),0),actualMonths=state.actual.filter(v=>v!==null).length,ratio=state.target>0?avg/state.target*100:0;const k=[['參考總市值',cash(mv),'收盤價／未取得時手動參考'],['預估全年股息',cash(ann),'依入帳月份試算'],['平均每月股息',cash(avg),'目標 '+cash(state.target)],['已登錄實際入帳',cash(actualTotal),`已登錄 ${actualMonths} / 12 個月`]];$('kpis').innerHTML=k.map((x,i)=>`<div class="card kpi ${i===2?'primary':''}"><div class="hero-copy"><div class="label">${x[0]}</div><div class="num">${x[1]}</div><div class="small">${x[2]}</div></div>${i===2?'<button class="mascot hero-mascot pet-launch" data-pet-open type="button" aria-label="和薩摩耶互動"><span class="pet-tag">點我互動</span></button>':''}</div>`).join('');$('goal-input').value=state.target;$('goal-pct').textContent=fmt(ratio,1)+'%';$('goal-bar').style.width=Math.min(100,ratio)+'%';$('goal-income').textContent='月均 '+cash(avg);$('goal-target').textContent='目標 '+cash(state.target);const max=Math.max(1,state.target,...f,...state.actual.filter(x=>x!==null))*1.12;const height=val=>Math.max(1,Math.min(100,val/max*100));const chart=$('chart');chart.innerHTML=`${state.target?`<div class="targetline" style="bottom:calc(${Math.min(1,state.target/max)*100}% + ${27-43*Math.min(1,state.target/max)}px)"><span>${cash(state.target)} 目標</span></div>`:''}`+f.map((v,i)=>`<div class="bars" role="button" tabindex="0" data-month="${i}" aria-label="${i+1}月預估 ${cash(v)}"><div class="bar ${state.actual[i]===null?'highlight':''}" title="預估 ${cash(v)}" style="height:${height(v)}%"><span class="barlabel">${fmt(v)}</span></div>${state.actual[i]!==null?`<div class="bar actual" title="實際 ${cash(state.actual[i])}" style="height:${height(state.actual[i])}%"></div>`:''}<span class="bar-month">${i+1}月</span></div>`).join('');const groups=[['債券 ETF','#d7ab50','bond'],['股票 ETF','#73957d','stock'],['其他','#be8d70','other']].map(([label,color,type])=>({label,color,value:state.holdings.filter(h=>h.type===type).reduce((s,h)=>s+market(h),0)}));let from=0;const stops=groups.map(g=>{let to=from+(mv?g.value/mv*100:0);let seg=`${g.color} ${from}% ${to}%`;from=to;return seg});$('allocation').innerHTML=`<div class="donut" style="background:${mv?'conic-gradient('+stops.join(',')+')':'#f1e9d4'}"><div class="center">${fmt(mv/10000,1)}萬<small style="display:block;font-size:11px;margin-top:3px">參考市值</small></div></div><div class="alloc-list">${groups.map(g=>`<div class="pair"><span><i class="legend-dot" style="background:${g.color}"></i>${g.label}</span><strong>${fmt(mv?g.value/mv*100:0,1)}%</strong></div>`).join('')}</div>`;const hs=state.holdings.filter(h=>currentShares(h)>0).sort((a,b)=>annual(b)-annual(a));$('dash-holding').innerHTML=`<table class="table"><thead><tr><th>ETF</th><th class="r">持有股數</th><th class="r">年度預估</th><th class="r">參考市值</th></tr></thead><tbody>${hs.map(tableRow).join('')||'<tr><td class="empty" colspan="4">暫無持股</td></tr>'}</tbody></table>`}
 function renderHoldings(){$('holdings-table').innerHTML=`<table class="table"><thead><tr><th>ETF</th><th>類別</th><th class="r">期初股數</th><th class="r">累計持股</th><th class="r">收盤價／參考價</th><th class="r">年度預估</th><th class="r">參考市值</th><th></th></tr></thead><tbody>${state.holdings.map(h=>`<tr><td class="code"><strong>${esc(h.code)}</strong><small>${esc(h.name)}</small></td><td><span class="pill gray">${h.type==='bond'?'債券':h.type==='stock'?'股票':'其他'}</span></td><td class="r">${fmt(h.shares)}</td><td class="r money">${fmt(currentShares(h))}</td><td class="r">${fmt(effectivePrice(h),2)}<small class="market-price-date">${esc(priceCaption(h))}</small></td><td class="r">${cash(annual(h))}</td><td class="r">${cash(market(h))}</td><td><button class="btn tiny" data-edit="${esc(h.code)}">編輯</button></td></tr>`).join('')}</tbody></table>`}
@@ -802,8 +904,100 @@ $('note-form').addEventListener('submit',e=>{
  const next=[...notes.filter(x=>x.id!==n.id),n];if(!validNotes(next)||!payloadValid(JSON.stringify({...state,notes:next}))){$('note-error').textContent='帳本容量不足，請先匯出備份並整理舊筆記。';return}
  state.notes=next;persist();$('note-dialog').close();editingNote=null;renderNotes();toast('筆記已儲存');
 });
-function renderAll(){renderDashboard();renderHoldings();renderIncome();renderRecords();renderMarket();renderNotes();if(activePage==='invest')loadPlan()}
-let editing=null;function openHolding(code=null){editing=code;const h=code?holding(code):{code:'',name:'',shares:0,price:0,type:'stock',div:zeros()};if(!h)return;lookupState={code:code||'',autoName:null,autoPrice:null,autoType:null,found:false,typeDirty:false};$('holding-title').textContent=code?'編輯 '+code+' '+h.name:'新增 ETF';$('edit-code').value=h.code;$('edit-code').disabled=!!code;$('edit-name').value=h.name;$('edit-shares').value=h.shares;$('edit-price').value=code?h.price:'';$('edit-type').value=h.type;$('edit-divs').innerHTML=h.div.map((v,i)=>`<div class="field"><label for="div-${i}">${i+1} 月</label><input id="div-${i}" type="number" min="0" step="any" value="${v}" required></div>`).join('');$('manual-forecast').open=false;$('edit-error').textContent='';$('delete-holding').classList.toggle('hide',!code||codes.includes(code));refreshLookupOptions();renderLookup();if(!$('holding-dialog').open)$('holding-dialog').showModal()}
+
+function renderYears(){
+ const opts=[state.year,...Object.keys(state.history||{}).map(Number)].sort((a,b)=>b-a);
+ $('year-select').innerHTML=opts.map(y=>'<option value="'+y+'">'+y+' 年</option>').join('');
+ $('year-select').value=String(state.year);
+ for(const id of ['dash-year','foot-year','income-year'])$(id).textContent=String(state.year);
+}
+function switchAnnual(year,annual){
+ if(privacyOn||!annual)return false;
+ const next=makeYearState(state,year,annual);
+ if(!validState(next)||!payloadValid(JSON.stringify(next))){toast('帳本容量不足或年度資料格式不符，請先匯出備份');return false}
+ state=next;persist();renderAll();
+ toast('已切換至 '+YEAR+' 年帳本');return true
+}
+$('year-select').addEventListener('change',()=>{const y=Number($('year-select').value);if(y===state.year)return;if(!switchAnnual(y,state.history?.[String(y)]))renderYears()});
+$('year-new').addEventListener('click',()=>{
+ $('new-year').value=Math.min(2100,state.year+1);$('year-mode').value='blank';$('year-error').textContent='';$('year-dialog').showModal()
+});
+$('year-form').addEventListener('submit',e=>{
+ e.preventDefault();const y=Number($('new-year').value),carry=$('year-mode').value==='carry';
+ if(!Number.isInteger(y)||y<2000||y>2100||y===state.year||state.history?.[String(y)]){$('year-error').textContent='請輸入尚未建立的 2000–2100 年度。';return}
+ if(carry&&y!==state.year+1){$('year-error').textContent='只有下一年度可以承接目前年度持股。';return}
+ if(Object.keys(state.history||{}).length>=19){$('year-error').textContent='最多可保存 20 個年度；請先備份。';return}
+ const fresh=init(y);fresh.target=state.target;fresh.weights=[...state.weights];fresh.fee=state.fee;
+ if(carry)fresh.holdings=state.holdings.map(h=>{const total=holdingCost(h);const shares=currentShares(h);return {...h,div:[...h.div],shares,cost:total===null||shares===0?null:Number((total/shares).toFixed(4)),price:effectivePrice(h)}});
+ if(!switchAnnual(y,fresh)){$('year-error').textContent='無法建立年度，原帳本仍保留。';return}
+ $('year-dialog').close()
+});
+function holdingCost(h){
+ if(h.shares>0&&h.cost==null)return null;
+ let total=h.shares*(h.cost??0);
+ for(const t of state.trades){
+  const orderValue=t.items.reduce((sum,x)=>sum+x.qty*x.price,0);
+  for(const x of t.items)if(x.code===h.code){const value=x.qty*x.price;total+=value+(orderValue>0?t.fee*value/orderValue:0)}
+ }
+ return total
+}
+function signedCash(v){return v===null?'—':(v>0?'+':v<0?'−':'')+cash(Math.abs(v))}
+function renderCosts(){
+ const rows=state.holdings.filter(h=>currentShares(h)>0).map(h=>{const shares=currentShares(h),cost=holdingCost(h),price=effectivePrice(h),mv=price>0?price*shares:null;return {h,shares,cost,mv,pnl:cost===null||mv===null?null:mv-cost}});
+ const costComplete=rows.length>0&&rows.every(x=>x.cost!==null),complete=costComplete&&rows.every(x=>x.mv!==null);
+ const cost=costComplete?rows.reduce((a,x)=>a+x.cost,0):null,pnl=complete?rows.reduce((a,x)=>a+x.pnl,0):null;
+ const actual=state.actual.reduce((sum,x)=>sum+(x??0),0),recorded=state.actual.filter(x=>x!==null).length;
+ const totalReturn=pnl!==null&&recorded>0?pnl+actual:null;
+ const percent=cost>0&&totalReturn!==null?fmt(totalReturn/cost*100,2)+'%':'—';
+ $('cost-cards').innerHTML=[['持股總成本',cost===null?'未完整填寫':cash(cost)],['未實現損益',signedCash(pnl)],['含本年已登錄股息損益',totalReturn===null?'—':signedCash(totalReturn)+'（'+percent+'）']].map(([label,value])=>'<div class="summary-tile"><small>'+label+'</small><strong>'+value+'</strong></div>').join('');
+ $('cost-table').innerHTML='<table class="table"><thead><tr><th>ETF</th><th class="r">平均成本</th><th class="r">成本</th><th class="r">參考市值</th><th class="r">未實現損益</th><th class="r">報酬率</th><th></th></tr></thead><tbody>'+rows.map(({h,shares,cost,mv,pnl})=>'<tr><td class="code"><strong>'+esc(h.code)+'</strong><small>'+esc(h.name)+'</small></td><td class="r">'+(cost===null?'未填':fmt(cost/shares,2))+'</td><td class="r">'+(cost===null?'—':cash(cost))+'</td><td class="r">'+(mv===null?'—':cash(mv))+'</td><td class="r '+(pnl===null?'':pnl>=0?'positive':'negative')+'">'+signedCash(pnl)+'</td><td class="r">'+(cost>0&&pnl!==null?fmt(pnl/cost*100,2)+'%':'—')+'</td><td><button type="button" class="btn tiny" data-edit="'+esc(h.code)+'">成本設定</button></td></tr>').join('')+(rows.length?'':'<tr><td colspan="7" class="empty">尚無持股，請先新增並填寫期初成本。</td></tr>')+'</tbody></table>';
+}
+$('cal-month').innerHTML=mOptions();
+let calendarMonth=Number(new Intl.DateTimeFormat('en',{timeZone:'Asia/Taipei',month:'numeric'}).format(new Date()))-1;
+function calendarRows(year,month){
+ const prefix=year+'-'+String(month+1).padStart(2,'0')+'-';
+ const held=new Set(state.holdings.filter(h=>currentShares(h)>0).map(h=>h.code));
+ return marketData.dividends.flatMap(d=>held.has(d.code)?[[d.exDate,'ex'],[d.payDate,'pay']].filter(([date])=>date&&date.startsWith(prefix)).map(([date,kind])=>({date,kind,code:d.code,amount:d.amount,foreign:foreignETF(d.code)})):[]).sort((a,b)=>a.date.localeCompare(b.date)||a.code.localeCompare(b.code))
+}
+function renderCalendar(){
+ const y=state.year,m=calendarMonth,rows=calendarRows(y,m),first=new Date(Date.UTC(y,m,1)).getUTCDay(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ $('cal-month').value=String(m);$('cal-prev').disabled=m===0;$('cal-next').disabled=m===11;
+ let html=['日','一','二','三','四','五','六'].map(x=>'<div class="cal-weekday">'+x+'</div>').join('');
+ for(let i=0;i<first;i++)html+='<div class="cal-cell empty-day" aria-hidden="true"></div>';
+ for(let day=1;day<=days;day++){
+  const date=y+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),list=rows.filter(x=>x.date===date);
+  html+='<div class="cal-cell" aria-label="'+date+'"><span class="cal-day-num">'+day+'</span>'+list.slice(0,2).map(x=>'<span class="cal-event '+(x.kind==='pay'?'pay':'')+'" title="'+esc(x.code+' '+(x.kind==='pay'?'發放':'除息'))+'">'+esc(x.code)+' '+(x.kind==='pay'?'息':'除')+'</span>').join('')+(list.length>2?'<span class="cal-more">+'+(list.length-2)+'</span>':'')+'</div>'
+ }
+ $('calendar-grid').innerHTML=html;
+ $('calendar-events').innerHTML='<table class="table"><thead><tr><th>日期</th><th>ETF</th><th>事件</th><th class="r">公告每股金額</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.code)+'</td><td><span class="pill '+(x.kind==='pay'?'good':'gray')+'">'+(x.kind==='pay'?'發放':'除息')+'</span></td><td class="r">'+(x.amount===null?'尚未取得':fmt(x.amount,4)+' '+(x.foreign?'原幣':'元'))+'</td></tr>').join('')+(rows.length?'':'<tr><td colspan="4" class="empty">本月尚無公開快照可用的持股公告。</td></tr>')+'</tbody></table>';
+ $('calendar-hint').textContent=y+' 年 '+(m+1)+' 月 · '+rows.length+' 筆事件。只顯示目前公開快照，非完整歷史資料；日期公告不代表一定符合領息資格。'
+}
+$('cal-month').addEventListener('change',()=>{calendarMonth=Number($('cal-month').value);renderCalendar()});
+$('cal-prev').addEventListener('click',()=>{calendarMonth=Math.max(0,calendarMonth-1);renderCalendar()});
+$('cal-next').addEventListener('click',()=>{calendarMonth=Math.min(11,calendarMonth+1);renderCalendar()});
+function projectDividends(base,yieldRate,reinvest,extra){
+ let annual=base*12,totalReinvest=0,rows=[{year:0,monthly:base,annual:annual,totalReinvest:0}];
+ for(let year=1;year<=10;year++){
+  const amount=annual*reinvest+extra*12;totalReinvest+=amount;annual+=amount*yieldRate;
+  rows.push({year,monthly:annual/12,annual,totalReinvest})
+ }
+ return rows
+}
+function renderForecast(reset=false){
+ if(reset)$('forecast-base').value=Number((forecasts().reduce((a,b)=>a+b,0)/12).toFixed(2));
+ const base=clamp($('forecast-base').value,1e8),y=clamp($('forecast-yield').value,20)/100,r=clamp($('forecast-reinvest').value,100)/100,extra=clamp($('forecast-extra').value,1e7);
+ const rows=projectDividends(base,y,r,extra),selected=[0,1,3,5,10].map(i=>rows[i]),last=rows[10],target=state.target;
+ const attained=target>0?rows.find(x=>x.monthly>=target):null;
+ $('forecast-summary').innerHTML=[['目前月均股息',cash(base)],['10 年後月均股息（試算）',cash(last.monthly)],['月領目標 '+cash(target),target<=0?'未設定':attained?(attained.year===0?'已達目標':attained.year+' 年後達成'):'10 年內未達']].map(([a,b])=>'<div class="summary-tile"><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+ const max=Math.max(1,...selected.map(x=>x.monthly));
+ $('forecast-graph').innerHTML=selected.map(x=>'<div class="forecast-line '+(x.year===0?'current':'')+'"><span>'+(x.year===0?'目前':x.year+' 年')+'</span><div class="forecast-track"><span style="width:'+x.monthly/max*100+'%"></span></div><span class="forecast-val">'+cash(x.monthly)+'</span></div>').join('');
+ $('forecast-table').innerHTML='<table class="table"><thead><tr><th>時間</th><th class="r">月均股息</th><th class="r">年化股息</th><th class="r">累積投入</th></tr></thead><tbody>'+selected.map(x=>'<tr><td>'+(x.year===0?'目前':x.year+' 年後')+'</td><td class="r money">'+cash(x.monthly)+'</td><td class="r">'+cash(x.annual)+'</td><td class="r">'+cash(x.totalReinvest)+'</td></tr>').join('')+'</tbody></table>'
+}
+for(const id of ['forecast-base','forecast-yield','forecast-reinvest','forecast-extra'])$(id).addEventListener('input',()=>renderForecast(false));
+$('forecast-base-reset').addEventListener('click',()=>renderForecast(true));
+
+function renderAll(){const yearChanged=YEAR!==state.year;YEAR=state.year;renderYears();renderDashboard();renderHoldings();renderIncome();renderRecords();renderMarket();renderNotes();renderCosts();renderCalendar();renderForecast(yearChanged||activePage!=='forecast');if(activePage==='invest')loadPlan()}
+let editing=null;function openHolding(code=null){editing=code;const h=code?holding(code):{code:'',name:'',shares:0,price:0,type:'stock',div:zeros()};if(!h)return;lookupState={code:code||'',autoName:null,autoPrice:null,autoType:null,found:false,typeDirty:false};$('holding-title').textContent=code?'編輯 '+code+' '+h.name:'新增 ETF';$('edit-code').value=h.code;$('edit-code').disabled=!!code;$('edit-name').value=h.name;$('edit-shares').value=h.shares;$('edit-cost').value=h.cost??'';$('edit-price').value=code?h.price:'';$('edit-type').value=h.type;$('edit-divs').innerHTML=h.div.map((v,i)=>`<div class="field"><label for="div-${i}">${i+1} 月</label><input id="div-${i}" type="number" min="0" step="any" value="${v}" required></div>`).join('');$('manual-forecast').open=false;$('edit-error').textContent='';$('delete-holding').classList.toggle('hide',!code||codes.includes(code));refreshLookupOptions();renderLookup();if(!$('holding-dialog').open)$('holding-dialog').showModal()}
 $('edit-type').addEventListener('change',()=>{lookupState.typeDirty=true});
 $('edit-code').addEventListener('input',e=>{if(!e?.isComposing){$('edit-error').textContent='';renderLookup()}});
 $('edit-code').addEventListener('blur',()=>{$('edit-code').value=normalizeCode($('edit-code').value);renderLookup()});
@@ -811,7 +1005,7 @@ $('lookup-existing').addEventListener('click',()=>{const c=normalizeCode($('edit
 $('lookup-refresh').addEventListener('click',refreshLookup);
 $('lookup-import').addEventListener('click',()=>$('lookup-file').click());
 $('lookup-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>8000000)throw Error('資料過大');if(!applyMarket(JSON.parse(await f.text()),'匯入的公開行情'))toast('已保留較新的公開行情');else toast('公開行情已讀取');refreshLookupOptions();renderLookup()}catch(err){toast('行情格式錯誤，請選擇公開行情 JSON')}});
-$('holding-form').addEventListener('submit',e=>{e.preventDefault();const code=normalizeCode($('edit-code').value),name=$('edit-name').value.trim();if(!code||!name||(!editing&&holding(code))){$('edit-error').textContent='請輸入有效、未重複的 ETF 代號與名稱。';return}const h={code,name,type:$('edit-type').value,shares:Math.floor(clamp($('edit-shares').value,1e9)),price:clamp($('edit-price').value,1e7),div:Array.from({length:12},(_,i)=>clamp($('div-'+i).value,1e7))};if(editing)state.holdings=state.holdings.map(x=>x.code===editing?h:x);else state.holdings.push(h);$('holding-dialog').close();persist();renderAll();toast('持股資料已更新')});
+$('holding-form').addEventListener('submit',e=>{e.preventDefault();const code=normalizeCode($('edit-code').value),name=$('edit-name').value.trim();if(!code||!name||(!editing&&holding(code))){$('edit-error').textContent='請輸入有效、未重複的 ETF 代號與名稱。';return}const h={code,name,type:$('edit-type').value,shares:Math.floor(clamp($('edit-shares').value,1e9)),price:clamp($('edit-price').value,1e7),cost:$('edit-cost').value===''?null:clamp($('edit-cost').value,1e7),div:Array.from({length:12},(_,i)=>clamp($('div-'+i).value,1e7))};if(editing)state.holdings=state.holdings.map(x=>x.code===editing?h:x);else state.holdings.push(h);$('holding-dialog').close();persist();renderAll();toast('持股資料已更新')});
 $('delete-holding').addEventListener('click',()=>{if(!editing||codes.includes(editing))return;const existing=holding(editing);if(currentShares(existing)>0||state.trades.some(t=>t.items.some(x=>x.code===editing))){$('edit-error').textContent='仍有持股或成交紀錄，請先將期初持股調為 0（已有成交紀錄的標的不可移除）。';return}if(confirm('移除此 ETF？')){state.holdings=state.holdings.filter(h=>h.code!==editing);$('holding-dialog').close();persist();renderAll();toast('已移除 ETF')}});
 let recordMonth=0;function openRecord(){const p=getPlan();if(!p.ok||state.trades.some(t=>t.month>=p.m))return;recordMonth=p.m;$('rec-income').value=fromc(p.income);$('rec-carry').value=fromc(p.carry);$('rec-fee').value=fromc(p.fee);$('record-inputs').innerHTML=codes.map((c,i)=>`<div class="purchase-card"><strong>${c}</strong><div class="field" style="margin-top:8px"><label for="rq-${i}">實際成交股數</label><input type="number" min="0" step="1" id="rq-${i}" value="${p.qty[i]}" required></div><div class="field" style="margin-top:8px"><label for="rp-${i}">實際成交價</label><input type="number" min="0.01" step="0.0001" id="rp-${i}" value="${p.p[i]}" required></div></div>`).join('');updateRecord();$('record-dialog').showModal()}
 function recordInputs(){const income=cents($('rec-income').value),carry=cents($('rec-carry').value),fee=cents($('rec-fee').value);const items=codes.map((c,i)=>({code:c,qty:Math.floor(clamp($('rq-'+i)?.value,1e9)),price:clamp($('rp-'+i)?.value,1e7)})).filter(x=>x.qty>0);const cost=items.reduce((s,x)=>s+Math.round(x.qty*x.price*100),0);return {income,carry,fee,items,cost,balance:income+carry-fee-cost}}
@@ -822,11 +1016,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-page],[dat
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.bars[data-month]')){e.preventDefault();selectMonth(Number(e.target.dataset.month))}});
 $('top-add').addEventListener('click',()=>openHolding());$('save-goal').addEventListener('click',()=>{state.target=clamp($('goal-input').value);persist();renderDashboard();toast('股息目標已更新')});$('detail-month').addEventListener('change',renderIncome);$('plan-month').addEventListener('change',loadPlan);['plan-income','plan-carry','plan-fee'].forEach(id=>$(id).addEventListener('input',calculatePlan));$('save-actual').addEventListener('click',()=>{let m=currentMonth(),v=$('actual-income').value;if(v===''||!Number.isFinite(Number(v))||Number(v)<0){toast('請輸入有效的實際入帳金額');return}if(state.trades.some(t=>t.month===m))return;state.actual[m]=fromc(cents(v));persist();renderAll();toast('已登錄實際入帳')});$('clear-actual').addEventListener('click',()=>{let m=currentMonth();if(state.trades.some(t=>t.month===m))return;state.actual[m]=null;persist();renderAll();toast('已清除該月實際紀錄')});$('to-plan').addEventListener('click',()=>selectMonth(currentMonth(),'invest'));$('record-plan').addEventListener('click',openRecord);$('copy-plan').addEventListener('click',async()=>{const a=getPlan();if(!a.ok)return;const text=`${YEAR}年${a.m+1}月 ETF 再投入試算\n`+codes.map((c,i)=>`${c}：${a.qty[i]} 股 @ ${a.p[i]} 元`).join('\n')+`\n買入金額 ${dec(fromc(a.spent))}\n預留手續費 ${dec(fromc(a.fee))}\n剩餘 ${dec(fromc(a.balance))}`;try{await navigator.clipboard.writeText(text);toast('買入清單已複製')}catch(e){window.prompt('請複製買入清單',text)}});
 function download(name,data,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function exportJSON(){download('股息帳本-2027-備份.json',JSON.stringify({...state,notes:noteArray()},null,2),'application/json;charset=utf-8');$('backup-status').textContent='備份已產生，請保存至安全位置。';toast('備份檔已產生')}
+function exportJSON(){download('股息帳本-全年度-備份.json',JSON.stringify({...state,notes:noteArray()},null,2),'application/json;charset=utf-8');$('backup-status').textContent='備份已產生，請保存至安全位置。';toast('備份檔已產生')}
 function csvCell(v){let s=String(v??'');if(/^[=+@-]/.test(s)&&typeof v!=='number')s="'"+s;return '"'+s.replaceAll('"','""')+'"'}function csv(rows){return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
-function exportIncome(){let f=forecasts();download('股息帳本-2027-月報.csv',csv([['月份',...state.holdings.map(h=>h.code+' '+h.name),'預估合計','實際入帳'],...f.map((v,i)=>[i+1,...state.holdings.map(h=>payment(h,i)),v,state.actual[i]??''])]),'text/csv;charset=utf-8')}
-function exportRecords(){let rows=[['月份','ETF','股數','成交價','本月收入','上期現金','總手續費','月末餘額']];for(const t of state.trades){t.items.forEach((x,i)=>rows.push([t.month+1,x.code,x.qty,x.price,i===0?t.income:'',i===0?t.carry:'',i===0?t.fee:'',i===0?t.balance:'']))}download('股息帳本-再投入紀錄.csv',csv(rows),'text/csv;charset=utf-8')}
-$('top-export').addEventListener('click',exportJSON);$('backup-json').addEventListener('click',exportJSON);$('income-csv').addEventListener('click',exportIncome);$('records-csv').addEventListener('click',exportRecords);$('restore-json').addEventListener('click',()=>$('file-input').click());$('file-input').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const accountGeneration=cloud.generation;const parsed=JSON.parse(await file.text());if(configured&&(!cloud.ready||cloud.generation!==accountGeneration))return;if(!validState(parsed)||!payloadValid(JSON.stringify(parsed)))throw new Error('格式不符');if(parsed.notes===undefined&&state.notes!==undefined)parsed.notes=state.notes;if(!payloadValid(JSON.stringify(parsed)))throw new Error('資料過大');if(!confirm('匯入將取代目前帳本（舊版無筆記備份將保留現有筆記），雲端模式會同步此變更。確定繼續嗎？'))return;state=parsed;persist();renderAll();toast('備份已匯入')}catch(err){toast('無法匯入：備份格式不正確')}});$('reset-data').addEventListener('click',()=>{if(confirm('清空帳本會移除目前持股、配息、交易紀錄與筆記，雲端模式會同步此變更。確定繼續嗎？建議先匯出備份。')){state=init();persist();renderAll();toast('已清空帳本')}});
+function exportIncome(){let f=forecasts();download('股息帳本-'+YEAR+'-月報.csv',csv([['月份',...state.holdings.map(h=>h.code+' '+h.name),'預估合計','實際入帳'],...f.map((v,i)=>[i+1,...state.holdings.map(h=>payment(h,i)),v,state.actual[i]??''])]),'text/csv;charset=utf-8')}
+function exportRecords(){let rows=[['月份','ETF','股數','成交價','本月收入','上期現金','總手續費','月末餘額']];for(const t of state.trades){t.items.forEach((x,i)=>rows.push([t.month+1,x.code,x.qty,x.price,i===0?t.income:'',i===0?t.carry:'',i===0?t.fee:'',i===0?t.balance:'']))}download('股息帳本-'+YEAR+'-再投入紀錄.csv',csv(rows),'text/csv;charset=utf-8')}
+$('top-export').addEventListener('click',exportJSON);$('backup-json').addEventListener('click',exportJSON);$('income-csv').addEventListener('click',exportIncome);$('records-csv').addEventListener('click',exportRecords);$('restore-json').addEventListener('click',()=>$('file-input').click());$('file-input').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const accountGeneration=cloud.generation;const parsed=JSON.parse(await file.text());if(configured&&(!cloud.ready||cloud.generation!==accountGeneration))return;if(!validState(parsed)||!payloadValid(JSON.stringify(parsed)))throw new Error('格式不符');if(parsed.notes===undefined&&state.notes!==undefined)parsed.notes=state.notes;if(parsed.pet===undefined&&state.pet!==undefined)parsed.pet=state.pet;const retained={...(state.history||{}),...(parsed.history||{})};if(state.year!==parsed.year&&!retained[String(state.year)])retained[String(state.year)]=annualSnapshot(state);delete retained[String(parsed.year)];parsed.history=retained;if(!validState(parsed)||!payloadValid(JSON.stringify(parsed)))throw new Error('資料過大');if(!confirm('匯入會取代備份所包含的年度資料；其他年度及舊版未包含的筆記、狗狗設定會保留。雲端模式會同步此變更。確定繼續嗎？'))return;state=parsed;persist();renderAll();toast('備份已匯入')}catch(err){toast('無法匯入：備份格式不正確')}});$('reset-data').addEventListener('click',()=>{if(confirm('清空帳本會移除所有年度持股、配息、交易、筆記及狗狗設定，雲端模式會同步此變更。確定繼續嗎？建議先匯出備份。')){state=init();resetPetSession();persist();renderAll();toast('已清空帳本')}});
 if(!storageOK){$('storage-alert').classList.remove('hide');$('storage-status').textContent='本機儲存有問題'}
 renderAll();
 startCloud();
