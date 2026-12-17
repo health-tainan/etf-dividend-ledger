@@ -1,0 +1,62 @@
+name: ETF 行情更新與網站部署
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'github-pages/**'
+      - 'scripts/**'
+      - '.github/workflows/market-pages.yml'
+  schedule:
+    # Taipei time 16:17, 21:17, and next morning 07:17.
+    - cron: '17 8,13,23 * * *'
+concurrency:
+  group: etf-market-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public-query browser
+        continue-on-error: true
+        run: |
+          python -m pip install 'playwright==1.51.0'
+          python -m playwright install --with-deps chromium
+      - name: Update public ETF snapshot
+        run: python scripts/update_market.py
+      - name: Preserve last successful data and diagnostic status
+        run: |
+          git config user.name 'ETF market updater'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add github-pages/data/market-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update public ETF market snapshot'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy static site
+        id: deployment
+        uses: actions/deploy-pages@v4
